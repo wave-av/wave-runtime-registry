@@ -11,7 +11,7 @@ export const inject = ['subagents']
 
 export function apply(ctx: Context) {
   const poolUrl = process.env.WAVE_POOL_URL || 'http://jakes-mac-studio.tail2cd79a.ts.net:8800'
-  const poolModel = process.env.WAVE_POOL_MODEL || 'deepcoder:14b'
+  const poolModel = process.env.WAVE_POOL_MODEL || 'qwen3.8:27b'
 
   ctx.subagents?.registerProvider({
     name: 'wave-pool',
