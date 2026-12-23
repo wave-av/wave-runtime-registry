@@ -68,6 +68,7 @@ const STATIC_MODELS = [
   { id: 'qwen2.5:3b', toolSupport: true },
   { id: 'qwen3-coder:30b', toolSupport: false, note: 'Content-only; pending tool-capable endpoint' },
   { id: 'gemma4:31b', toolSupport: true },
+  { id: 'qwen3.8:27b', toolSupport: true },
   { id: 'wave-qwen38-ad-iq3s', toolSupport: true },
 ];
 

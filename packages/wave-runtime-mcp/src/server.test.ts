@@ -100,7 +100,7 @@ describe('wave-runtime-mcp', () => {
     await server.ready;
   });
 
-  it('runtime_models no longer lists the retired deepcoder:14b', async () => {
+  it('runtime_models lists qwen3.8:27b in place of deepcoder:14b', async () => {
     const input = new PassThrough();
     const output = new PassThrough();
     const server = runServer(input, output);
@@ -108,7 +108,7 @@ describe('wave-runtime-mcp', () => {
 
     sendLine(input, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'runtime_models', arguments: {} } });
     const res = JSON.stringify(await readLine(output, reader));
-    expect(res).toContain('gemma4:31b');
+    expect(res).toContain('qwen3.8:27b');
     expect(res).not.toContain('deepcoder');
 
     server.stop();
