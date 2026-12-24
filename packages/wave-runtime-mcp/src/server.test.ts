@@ -100,6 +100,21 @@ describe('wave-runtime-mcp', () => {
     await server.ready;
   });
 
+  it('runtime_models lists qwen3.8:27b in place of deepcoder:14b', async () => {
+    const input = new PassThrough();
+    const output = new PassThrough();
+    const server = runServer(input, output);
+    const reader = bufferedReader(output);
+
+    sendLine(input, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'runtime_models', arguments: {} } });
+    const res = JSON.stringify(await readLine(output, reader));
+    expect(res).toContain('qwen3.8:27b');
+    expect(res).not.toContain('deepcoder');
+
+    server.stop();
+    await server.ready;
+  });
+
   it('routes tools/call runtime_chat through mocked WaveRuntime', async () => {
     const input = new PassThrough();
     const output = new PassThrough();

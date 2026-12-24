@@ -59,7 +59,7 @@ Returns a JSON array of `{ id, toolSupport, note? }` entries:
 - `qwen2.5:3b` — toolSupport: true
 - `qwen3-coder:30b` — toolSupport: false (content-only; pending tool-capable endpoint)
 - `gemma4:31b` — toolSupport: true
-- `deepcoder:14b` — toolSupport: true
+- `qwen3.8:27b` — toolSupport: true
 - `wave-qwen38-ad-iq3s` — toolSupport: true
 
 ### `runtime_usage`
