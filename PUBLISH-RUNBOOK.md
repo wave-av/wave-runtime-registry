@@ -53,4 +53,4 @@ jobs:
 
 - `npm view @wave-av/runtime-sdk versions` must show 0.1.0.
 - dsh mount smoke: `wave-runtime-mcp` responds to an initialize line with protocolVersion 2025-06-18.
-- Update the four-renderings matrix in claude-workstation `governance/plans/runtime-economy/SESSION-RECEIPT-2026-08-18.md` (SDK cell → published, MCP cell → published).
+- Update WAVE's internal four-renderings matrix (SDK cell → published, MCP cell → published).
