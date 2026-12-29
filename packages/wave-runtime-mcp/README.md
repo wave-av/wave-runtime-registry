@@ -44,7 +44,7 @@ Send a chat completion to the WAVE runtime.
 
 | Param       | Type   | Required | Description                          |
 |-------------|--------|----------|--------------------------------------|
-| `model`     | string | yes      | Model ID (e.g. `qwen2.5:3b`)       |
+| `model`     | string | yes      | Model ID (e.g. `qwen3.7-flash`)    |
 | `prompt`    | string | yes      | The user prompt                      |
 | `maxTokens` | number | no       | Max response tokens                  |
 
@@ -56,8 +56,8 @@ List available models with capability flags.
 
 Returns a JSON array of `{ id, toolSupport, note? }` entries:
 
-- `qwen2.5:3b` — toolSupport: true
-- `qwen3-coder:30b` — toolSupport: false (content-only; pending tool-capable endpoint)
+- `qwen3.7-flash` — toolSupport: false (tool calls not confirmed through the gateway)
+- `qwen3-coder:30b` — toolSupport: false. The server behind this name ran Qwen2.5-Coder 32B Instruct (AWQ), not Qwen3-Coder 30B. It was not found when we checked on 2026-10-19, so expect an error.
 - `gemma4:31b` — toolSupport: true
 - `deepcoder:14b` — toolSupport: true
 - `wave-qwen38-ad-iq3s` — toolSupport: true

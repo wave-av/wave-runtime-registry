@@ -100,6 +100,22 @@ describe('wave-runtime-mcp', () => {
     await server.ready;
   });
 
+  it('runtime_models names the real model behind qwen3-coder:30b and offers no refused model', async () => {
+    const input = new PassThrough();
+    const output = new PassThrough();
+    const server = runServer(input, output);
+    const reader = bufferedReader(output);
+
+    sendLine(input, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'runtime_models', arguments: {} } });
+    const res = (await readLine(output, reader)) as { result: { content: { text: string }[] } };
+    const models = JSON.parse(res.result.content[0].text) as { id: string; note?: string }[];
+    expect(models.find((m) => m.id === 'qwen3-coder:30b')?.note).toContain('Qwen2.5-Coder 32B');
+    expect(models.map((m) => m.id)).not.toContain('qwen2.5:3b');
+
+    server.stop();
+    await server.ready;
+  });
+
   it('routes tools/call runtime_chat through mocked WaveRuntime', async () => {
     const input = new PassThrough();
     const output = new PassThrough();
@@ -115,7 +131,7 @@ describe('wave-runtime-mcp', () => {
       method: 'tools/call',
       params: {
         name: 'runtime_chat',
-        arguments: { model: 'qwen2.5:3b', prompt: 'Hello!' },
+        arguments: { model: 'qwen3.7-flash', prompt: 'Hello!' },
       },
     });
 
