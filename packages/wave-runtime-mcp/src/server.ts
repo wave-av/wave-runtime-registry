@@ -35,7 +35,7 @@ const TOOLS: ToolDefinition[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        model: { type: 'string', description: 'Model identifier (e.g. qwen2.5:3b)' },
+        model: { type: 'string', description: 'Model identifier (e.g. qwen3.7-flash)' },
         prompt: { type: 'string', description: 'The user prompt to send' },
         maxTokens: {
           type: 'number',
@@ -65,8 +65,12 @@ const TOOLS: ToolDefinition[] = [
 ];
 
 const STATIC_MODELS = [
-  { id: 'qwen2.5:3b', toolSupport: true },
-  { id: 'qwen3-coder:30b', toolSupport: false, note: 'Content-only; pending tool-capable endpoint' },
+  { id: 'qwen3.7-flash', toolSupport: false, note: 'Tool calls not confirmed through the gateway' },
+  {
+    id: 'qwen3-coder:30b',
+    toolSupport: false,
+    note: 'The server behind this name ran Qwen2.5-Coder 32B Instruct (AWQ), not Qwen3-Coder 30B. That server was not found when we checked on 2026-10-19, so expect an error.',
+  },
   { id: 'gemma4:31b', toolSupport: true },
   { id: 'deepcoder:14b', toolSupport: true },
   { id: 'wave-qwen38-ad-iq3s', toolSupport: true },
